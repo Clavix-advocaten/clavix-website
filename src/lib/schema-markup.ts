@@ -23,7 +23,8 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: 'Clavix',
-    alternateName: 'Clavix Advocaten',
+    // Reservenaam voor Google als het de voorkeursnaam niet durft te tonen: het domein, in kleine letters.
+    alternateName: 'clavix.nl',
     url: `${SITE_URL}/`,
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'nl-NL',
