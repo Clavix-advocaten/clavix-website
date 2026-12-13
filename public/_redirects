@@ -76,7 +76,7 @@
 # Faillissementsrecht
 /advocaat/faillissementsrecht/bestuurdersaansprakelijkheid-faillissement  /clusters/bestuurdersaansprakelijkheid-faillissement/  301
 /advocaat/faillissementsrecht/doorstart-na-faillissement                  /clusters/pre-pack-doorstart/                          301
-/advocaat/faillissementsrecht/pauliana                                    /clusters/pauliana-actie-curator/                      301
+/advocaat/faillissementsrecht/pauliana                                    /clusters/paulianeus-handelen/                         301
 /advocaat/faillissementsrecht/verdeling-boedel                         /clusters/rangorde-schuldeisers-faillissement/  301
 /advocaat/faillissementsrecht/zekerheden-in-faillissement              /clusters/rangorde-schuldeisers-faillissement/  301
 /advocaat/faillissementsrecht/*                                        /praktijkgebieden/insolventie-en-herstructurering/  301
@@ -180,3 +180,4 @@
 /mukesh                                /kumar/                               301
 
 /clusters/huurachterstand-bedrijfsruimte/*        /clusters/huurachterstand-bedrijfsruimte-ontbinding/     301
+/clusters/pauliana-actie-curator/*                /clusters/paulianeus-handelen/                           301
