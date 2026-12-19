@@ -82,6 +82,7 @@ export function organizationSchema(lang: 'nl' | 'en' = 'nl') {
       'https://www.linkedin.com/company/106861158/',
       'https://www.instagram.com/clavix_nl/',
       'https://www.facebook.com/clavixnl/',
+      'https://x.com/Clavix_law',
       GOOGLE_MAPS_URL,
     ],
   }
