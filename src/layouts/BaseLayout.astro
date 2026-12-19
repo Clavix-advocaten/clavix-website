@@ -12,6 +12,8 @@ import Footer from '@components/Footer.astro'
 import NavigationEN from '@components/NavigationEN.astro'
 import FooterEN from '@components/FooterEN.astro'
 import { organizationSchema, siteNavigationSchema, websiteSchema } from '@lib/schema-markup'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 
 interface Props {
   title: string
@@ -45,6 +47,13 @@ const {
   alternates = [],
   rechtsgebied,
 } = Astro.props
+
+// Een deelplaatje dat niet in public/ staat, geeft bij LinkedIn, WhatsApp en Teams een kaart
+// zonder beeld. Val dan terug op het standaardplaatje en meld het bij de bouw;
+// python3 scripts/generate-og.py vult de ontbrekende aan.
+const ogOntbreekt = !ogImage.startsWith('http') && !existsSync(join(process.cwd(), 'public', ogImage))
+if (ogOntbreekt) console.warn(`[og] ${ogImage} ontbreekt in public/, terugval op /og-default.png (${Astro.url.pathname})`)
+const ogBeeld = ogOntbreekt ? '/og-default.png' : ogImage
 
 // Eigenschappen die met elke paginaweergave en elke gebeurtenis naar Plausible gaan.
 // Daarmee is het verkeer te splitsen naar soort pagina, rechtsgebied en taal, en zijn
@@ -115,7 +124,7 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    <meta property="og:image" content={ogBeeld.startsWith('http') ? ogBeeld : `${siteUrl}${ogBeeld}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={ogLocale} />
@@ -128,7 +137,7 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    <meta name="twitter:image" content={ogBeeld.startsWith('http') ? ogBeeld : `${siteUrl}${ogBeeld}`} />
 
 
     {/* Schema.org JSON-LD */}
