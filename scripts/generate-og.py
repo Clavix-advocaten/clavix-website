@@ -2,10 +2,12 @@
 """
 Genereert per-pagina OG-afbeeldingen (1200x630) in public/og/.
 
-Gebruik:  python3 scripts/generate-og.py [pad-naar-Montserrat-variabel.ttf]
+Gebruik:  python3 scripts/generate-og.py [--alles] [pad-naar-Montserrat-variabel.ttf]
 Haalt titels live uit de publieke Sanity-API (dataset is public).
-Draai dit opnieuw na elke nieuwe clusterronde; alleen ontbrekende of
-gewijzigde afbeeldingen worden opnieuw geschreven.
+Draai dit na elke nieuwe clusterronde: zonder --alles schrijft het alleen
+de afbeeldingen die nog ontbreken. Met --alles worden ze allemaal opnieuw
+getekend, bijvoorbeeld na een gewijzigde titel of een nieuw ontwerp.
+Een pagina zonder eigen afbeelding valt in BaseLayout terug op /og-default.png.
 """
 import json
 import sys
@@ -19,7 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 UIT = ROOT / "public" / "og"
 UIT.mkdir(exist_ok=True)
 
-FONT_PAD = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "scripts" / "Montserrat-var.ttf")
+ALLES = "--alles" in sys.argv[1:]
+ARGS = [a for a in sys.argv[1:] if a != "--alles"]
+FONT_PAD = ARGS[0] if ARGS else str(ROOT / "scripts" / "Montserrat-var.ttf")
+
+# Het lichte logo (witte letters, zandkleurige x), uit public/clavix-logo-light.svg.
+LOGO = Image.open(ROOT / "scripts" / "clavix-logo-light.png").convert("RGBA")
+LOGO_HOOGTE = 58
+LOGO = LOGO.resize((round(LOGO.width * LOGO_HOOGTE / LOGO.height), LOGO_HOOGTE), Image.LANCZOS)
 
 ROYAL = (42, 44, 112)       # #2A2C70
 ROYAL_DONKER = (32, 34, 88)
@@ -58,9 +67,8 @@ def maak(bestand: str, titel: str, eyebrow: str):
     # subtiel donker vlak rechtsonder voor diepte
     d.polygon([(B, H), (B, H - 340), (B - 480, H)], fill=ROYAL_DONKER)
 
-    # wordmark
-    d.text((80, 64), "CLAVIX", font=font(800, 44), fill=SAND)
-    d.text((80, 114), "A D V O C A T E N", font=font(500, 20), fill=(180, 172, 150))
+    # logo: de naam is Clavix, zonder toevoeging
+    img.paste(LOGO, (80, 70), LOGO)
 
     # eyebrow
     d.text((80, 210), eyebrow.upper(), font=font(600, 26), fill=SAND)
@@ -133,7 +141,7 @@ def main():
         "advocaat-zuidas": ("Advocatenkantoor op de Zuidas", "Amsterdam"),
         "werkwijze": ("Onze werkwijze", "Het kantoor"),
         "contact": ("Plan een eerste gesprek", "Contact"),
-        "modelbrieven": ("Gratis juridische modelbrieven", "Zelf regelen"),
+        "modelbrieven": ("Voorbeeldbrieven: aanmaning en ingebrekestelling", "Zelf regelen"),
         "juridisch-abonnement": ("Het juridisch abonnement", "Het kantoor"),
         "wettelijke-rente-berekenen": ("Wettelijke rente berekenen", "Rekentool"),
         "incassokosten-berekenen": ("Incassokosten berekenen", "Rekentool"),
@@ -160,9 +168,14 @@ def main():
     for slug, (titel, eyebrow) in engels.items():
         paginas.append((f"en-{slug}.png", titel, eyebrow))
 
+    geschreven = 0
     for bestand, titel, eyebrow in paginas:
+        if not ALLES and (UIT / bestand).exists():
+            continue
         maak(bestand, titel, eyebrow)
-    print(f"{len(paginas)} OG-afbeeldingen geschreven naar {UIT}")
+        geschreven += 1
+    print(f"{geschreven} van {len(paginas)} OG-afbeeldingen geschreven naar {UIT}"
+          + ("" if ALLES else " (alleen ontbrekende; --alles tekent ze allemaal opnieuw)"))
 
 
 if __name__ == "__main__":
