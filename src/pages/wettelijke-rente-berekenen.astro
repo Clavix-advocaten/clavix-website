@@ -31,7 +31,24 @@ const faqs = [
   },
 ]
 
+// Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
+// Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
+const GEPLAATST = '2026-08-18T05:35:14+02:00'
+const GEWIJZIGD = '2026-12-12T04:23:05+01:00'
+
 const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Wettelijke rente berekenen: rekentool met tarieven 2026',
+    inLanguage: 'nl',
+    mainEntityOfPage: 'https://clavix.nl/wettelijke-rente-berekenen/',
+    // De pagina noemt Clavix als bron ("Deze tool citeren"), dus het kantoor is de auteur.
+    author: { '@type': 'Organization', '@id': 'https://clavix.nl/#organization', name: 'Clavix', url: 'https://clavix.nl/' },
+    publisher: { '@id': 'https://clavix.nl/#organization' },
+    datePublished: GEPLAATST,
+    dateModified: GEWIJZIGD,
+  },
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Kosten', url: '/kosten/' },
