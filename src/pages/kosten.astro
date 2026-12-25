@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: 'Wat kost het om in hoger beroep te gaan?',
-    a: 'Bij het gerechtshof betaalt u opnieuw griffierecht (in 2026 vanaf € 851, oplopend met het financiële belang) en is een procesadvocaat verplicht. De grootste kostenpost is de memorie van grieven: het hof beoordeelt de zaak alleen binnen de grenzen van de grieven die u daarin formuleert, dus daar zit het denkwerk. Verliest u ook in appel, dan volgt een tweede kostenveroordeling, berekend naar de hogere hoftarieven. Wij zetten die rekening vooraf naast de kans op een ander oordeel, zodat de afweging op cijfers rust; het volledige kostenbeeld per instantie staat in het overzicht per traject hieronder.',
+    a: 'Bij het gerechtshof betaalt u opnieuw griffierecht (in 2027 vanaf € 878, oplopend met het financiële belang) en is een procesadvocaat verplicht. De grootste kostenpost is de memorie van grieven: het hof beoordeelt de zaak alleen binnen de grenzen van de grieven die u daarin formuleert, dus daar zit het denkwerk. Verliest u ook in appel, dan volgt een tweede kostenveroordeling, berekend naar de hogere hoftarieven. Wij zetten die rekening vooraf naast de kans op een ander oordeel, zodat de afweging op cijfers rust; het volledige kostenbeeld per instantie staat in het overzicht per traject hieronder.',
   },
   {
     q: 'Werkt Clavix op basis van no cure no pay?',
@@ -55,25 +55,25 @@ const schemas = [
 ]
 
 const trajecten = [
-  { label: 'Onbetaalde factuur innen', href: '/clusters/factuur-niet-betaald/#kosten', sub: 'Kanton vanaf € 139 of rechtbank, dagvaardingskosten € 125,57, incassokosten en rente op de debiteur' },
-  { label: 'Procederen bij de kantonrechter', href: '/clusters/kantonrechter/#kosten', sub: 'Eiser betaalt griffierecht vanaf € 93, gedaagde niets; gematigde kostenveroordeling, advocaat niet verplicht' },
+  { label: 'Onbetaalde factuur innen', href: '/clusters/factuur-niet-betaald/#kosten', sub: 'Kanton vanaf € 143 of rechtbank, dagvaardingskosten € 125,57 (tarief 2026), incassokosten en rente op de debiteur' },
+  { label: 'Procederen bij de kantonrechter', href: '/clusters/kantonrechter/#kosten', sub: 'Eiser betaalt griffierecht vanaf € 96, gedaagde niets; gematigde kostenveroordeling, advocaat niet verplicht' },
   { label: 'Een bodemprocedure voeren', href: '/clusters/bodemprocedure/#kosten', sub: 'Griffierecht per instantie, bewijs- en deskundigenkosten, en wat de verliezer vergoedt' },
-  { label: 'Een kort geding voeren', href: '/clusters/kort-geding/#kosten', sub: 'Griffierecht € 735 / € 341, kostenveroordeling € 760 tot € 1.766, prijsafspraak vooraf' },
-  { label: 'In hoger beroep gaan', href: '/clusters/hoger-beroep-civiel/#kosten', sub: 'Griffierecht gerechtshof vanaf € 851, verplichte advocaat, kostenveroordeling naar hoftarieven' },
-  { label: 'Conservatoir beslag leggen', href: '/clusters/conservatoir-beslag/#wat-kost-het', sub: 'Griffierecht € 735 (rechtspersoon) / € 341, deurwaarderskosten per beslag, prijsafspraak vooraf' },
-  { label: 'Beslag laten opheffen', href: '/clusters/beslag-opheffen/#kosten', sub: 'Kort geding: griffierecht € 735 / € 341, verhaal bij onterecht beslag' },
-  { label: 'Huurprijsherziening (7:303)', href: '/clusters/huurprijswijziging-7-303-roz/#wat-kost-het', sub: 'Kanton € 139 / € 93, deskundigenadvies, afweging tegen het jaarbelang' },
-  { label: 'Ontruiming bedrijfsruimte', href: '/clusters/ontruiming-bedrijfsruimte/#kosten', sub: 'Kanton vanaf € 139, deurwaarderskosten, verhaal op de huurder' },
-  { label: 'Faillissement aanvragen', href: '/clusters/faillissement-aanvragen-schuldeiser/#kosten', sub: 'Griffierecht € 735 / € 341, advocaat verplicht, intrekking bij betaling' },
+  { label: 'Een kort geding voeren', href: '/clusters/kort-geding/#kosten', sub: 'Griffierecht € 758 / € 352, kostenveroordeling € 760 tot € 1.766, prijsafspraak vooraf' },
+  { label: 'In hoger beroep gaan', href: '/clusters/hoger-beroep-civiel/#kosten', sub: 'Griffierecht gerechtshof vanaf € 878, verplichte advocaat, kostenveroordeling naar hoftarieven' },
+  { label: 'Conservatoir beslag leggen', href: '/clusters/conservatoir-beslag/#wat-kost-het', sub: 'Griffierecht € 758 (rechtspersoon) / € 352, deurwaarderskosten per beslag, prijsafspraak vooraf' },
+  { label: 'Beslag laten opheffen', href: '/clusters/beslag-opheffen/#kosten', sub: 'Kort geding: griffierecht € 758 / € 352, verhaal bij onterecht beslag' },
+  { label: 'Huurprijsherziening (7:303)', href: '/clusters/huurprijswijziging-7-303-roz/#wat-kost-het', sub: 'Kanton € 143 / € 96, deskundigenadvies, afweging tegen het jaarbelang' },
+  { label: 'Ontruiming bedrijfsruimte', href: '/clusters/ontruiming-bedrijfsruimte/#kosten', sub: 'Kanton vanaf € 143, deurwaarderskosten, verhaal op de huurder' },
+  { label: 'Faillissement aanvragen', href: '/clusters/faillissement-aanvragen-schuldeiser/#kosten', sub: 'Griffierecht € 758 / € 352, advocaat verplicht, intrekking bij betaling' },
   { label: 'WHOA-traject', href: '/clusters/whoa-traject-ondernemer-kosten-kansen/#wat-het-kost', sub: 'Kosten en kansen van een onderhands akkoord bij dreigend faillissement' },
-  { label: 'Rectificatie of reviewverwijdering afdwingen', href: '/clusters/smaad-laster-rectificatie/#route', sub: 'Sommatie, dan kort geding: griffierecht € 735 / € 341, dwangsom als drukmiddel, prijsafspraak vooraf' },
+  { label: 'Rectificatie of reviewverwijdering afdwingen', href: '/clusters/smaad-laster-rectificatie/#route', sub: 'Sommatie, dan kort geding: griffierecht € 758 / € 352, dwangsom als drukmiddel, prijsafspraak vooraf' },
 ]
 ---
 
 <BaseLayout
   ogImage="/og/page-kosten.png"
   title="Wat kost een advocaat? Heldere afspraken vooraf"
-  description="De kosten van een advocaat bij Clavix: vaste prijs waar mogelijk, griffierechten 2026 per instantie en wat de tegenpartij bij winst vergoedt."
+  description="De kosten van een advocaat bij Clavix: vaste prijs waar mogelijk, griffierechten 2027 per instantie en wat de tegenpartij bij winst vergoedt."
   schemaJsonLd={schemas}
   alternates={[{ hreflang: 'nl', href: '/kosten/' }, { hreflang: 'en', href: '/en/fees/' }, { hreflang: 'x-default', href: '/kosten/' }]}
 >
@@ -124,11 +124,11 @@ const trajecten = [
   {/* === GRIFFIERECHTEN === */}
   <section class="bg-bg-tinted py-20">
     <div class="max-w-container mx-auto px-4 md:px-8">
-      <h2 class="text-h2 font-bold mb-2 text-text">Griffierechten 2026</h2>
+      <h2 class="text-h2 font-bold mb-2 text-text">Griffierechten 2027</h2>
       <p class="text-body text-text-secondary mb-8 max-w-readable">
-        Het griffierecht betaalt u aan de rechtspraak per zaak. De belangrijkste tarieven voor zakelijke zaken van onbepaalde waarde (bron: rechtspraak.nl; jaarlijks geïndexeerd):
+        Het griffierecht betaalt u aan de rechtspraak per zaak. De belangrijkste tarieven voor zakelijke zaken van onbepaalde waarde (vanaf 1 januari 2027; bron: Staatscourant 2026, 41128; jaarlijks geïndexeerd):
       </p>
-      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabel griffierechten 2026, horizontaal schuifbaar">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabel griffierechten 2027, horizontaal schuifbaar">
         <table class="w-full max-w-2xl text-body text-text border-collapse">
           <thead>
             <tr class="border-b-2 border-border text-left">
@@ -140,19 +140,19 @@ const trajecten = [
           <tbody>
             <tr class="border-b border-border">
               <td class="py-3 pr-6">Kantonrechter (o.a. huurzaken)</td>
-              <td class="py-3 pr-6">€ 139</td>
-              <td class="py-3">€ 93</td>
+              <td class="py-3 pr-6">€ 143</td>
+              <td class="py-3">€ 96</td>
             </tr>
             <tr class="border-b border-border">
               <td class="py-3 pr-6">Rechtbank civiel (o.a. beslagrekest, kort geding, faillissementsaanvraag)</td>
-              <td class="py-3 pr-6">€ 735</td>
-              <td class="py-3">€ 341</td>
+              <td class="py-3 pr-6">€ 758</td>
+              <td class="py-3">€ 352</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="text-small text-text-secondary mt-4 max-w-readable">
-        Bij vorderingen met een geldelijk belang gelden hogere staffels, bij de kantonrechter oplopend tot € 1.504 en bij de rechtbank tot € 10.487 voor de grootste zaken. Griffierecht is vrijgesteld van btw.
+        Bij vorderingen met een geldelijk belang gelden hogere staffels, bij de kantonrechter oplopend tot € 1.552 en bij de rechtbank tot € 10.819 voor de grootste zaken. Griffierecht is vrijgesteld van btw. Wie het griffierecht voor 1 januari 2027 verschuldigd is geworden, betaalt nog het bedrag van 2026: bij de kantonrechter € 139 of € 93 en bij de rechtbank € 735 of € 341.
       </p>
     </div>
   </section>
@@ -161,7 +161,7 @@ const trajecten = [
   <section class="max-w-container mx-auto px-4 md:px-8 pt-20">
     <a href="/proceskosten-berekenen/" class="block p-6 md:p-8 bg-bg-elevated border-2 border-brand-primary rounded-lg no-underline hover:bg-bg-tinted transition">
       <h2 class="text-h3 font-bold text-text mb-2">Zelf rekenen? Gebruik de rekentools →</h2>
-      <p class="text-body text-text-secondary">Bereken direct het griffierecht, de incassokosten, de wettelijke of contractuele rente, de deurwaarderskosten en een indicatie van de proceskostenveroordeling, op basis van de officiële tarieven 2026.</p>
+      <p class="text-body text-text-secondary">Bereken direct het griffierecht, de incassokosten, de wettelijke of contractuele rente, de deurwaarderskosten en een indicatie van de proceskostenveroordeling, op basis van de officiële tarieven, met de rente en het griffierecht van 2027.</p>
     </a>
   </section>
 
