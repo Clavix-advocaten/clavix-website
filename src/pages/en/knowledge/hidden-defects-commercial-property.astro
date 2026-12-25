@@ -2,6 +2,11 @@
 import BaseLayout from '@layouts/BaseLayout.astro'
 import CTABandEN from '@components/CTABandEN.astro'
 
+// Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
+// Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
+const GEPLAATST = '2026-08-19T17:17:06+02:00'
+const GEWIJZIGD = '2026-10-18T23:36:31+02:00'
+
 const faqs = [
   {
     q: 'Is asbestos in a commercial building a hidden defect?',
@@ -30,6 +35,8 @@ const schemas = [
     mainEntityOfPage: 'https://clavix.nl/en/knowledge/hidden-defects-commercial-property/',
     author: { '@type': 'Person', '@id': 'https://clavix.nl/kumar#person', name: 'mr. Mukesh Kumar', url: 'https://clavix.nl/kumar/' },
     publisher: { '@id': 'https://clavix.nl/#organization' },
+    datePublished: GEPLAATST,
+    dateModified: GEWIJZIGD,
   },
   {
     '@context': 'https://schema.org',
@@ -63,6 +70,9 @@ const schemas = [
     { hreflang: 'en', href: '/en/knowledge/hidden-defects-commercial-property/' },
     { hreflang: 'x-default', href: '/clusters/verborgen-gebreken-bedrijfspand/' },
   ]}
+  ogType="article"
+  publishedTime={GEPLAATST}
+  modifiedTime={GEWIJZIGD}
   schemaJsonLd={schemas}
 >
   <section class="bg-bg-tinted">

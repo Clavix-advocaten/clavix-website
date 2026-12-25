@@ -1,3 +1,7 @@
+# === DUBBEL ADRES ===
+# De homepage was ook bereikbaar op /index.html. Eén adres per pagina.
+/index.html    /    301!
+
 # === KORTE LINKS ===
 /review    https://g.page/r/Ca8VWOSEwDZtEBM/review    302
 
@@ -11,6 +15,7 @@
 /expertise                         /praktijkgebieden/ondernemingsrecht/                     301
 /en-corporate-lawyer-amsterdam     /                                                        301
 /faq                               /veelgestelde-vragen/                                    301
+/_files/ugd/12c7c1_abbb268cf2cd48228d6889307279d872.pdf    /    301
 
 # === BLOG CATEGORIES → PILLAR/CLUSTER ===
 /blog/categories/huurrecht                          /praktijkgebieden/vastgoedrecht/             301
@@ -71,7 +76,7 @@
 # Faillissementsrecht
 /advocaat/faillissementsrecht/bestuurdersaansprakelijkheid-faillissement  /clusters/bestuurdersaansprakelijkheid-faillissement/  301
 /advocaat/faillissementsrecht/doorstart-na-faillissement                  /clusters/pre-pack-doorstart/                          301
-/advocaat/faillissementsrecht/pauliana                                    /clusters/pauliana-actie-curator/                      301
+/advocaat/faillissementsrecht/pauliana                                    /clusters/paulianeus-handelen/                         301
 /advocaat/faillissementsrecht/verdeling-boedel                         /clusters/rangorde-schuldeisers-faillissement/  301
 /advocaat/faillissementsrecht/zekerheden-in-faillissement              /clusters/rangorde-schuldeisers-faillissement/  301
 /advocaat/faillissementsrecht/*                                        /praktijkgebieden/insolventie-en-herstructurering/  301
@@ -175,3 +180,4 @@
 /mukesh                                /kumar/                               301
 
 /clusters/huurachterstand-bedrijfsruimte/*        /clusters/huurachterstand-bedrijfsruimte-ontbinding/     301
+/clusters/pauliana-actie-curator/*                /clusters/paulianeus-handelen/                           301

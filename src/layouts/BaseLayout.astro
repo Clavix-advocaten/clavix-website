@@ -12,6 +12,8 @@ import Footer from '@components/Footer.astro'
 import NavigationEN from '@components/NavigationEN.astro'
 import FooterEN from '@components/FooterEN.astro'
 import { organizationSchema, siteNavigationSchema, websiteSchema } from '@lib/schema-markup'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 
 interface Props {
   title: string
@@ -26,6 +28,8 @@ interface Props {
   lang?: string
   ogLocale?: string
   alternates?: { hreflang: string; href: string }[]
+  /** Slug van het rechtsgebied waar de pagina onder valt; gaat als eigenschap mee naar Plausible. */
+  rechtsgebied?: string
 }
 
 const {
@@ -41,7 +45,35 @@ const {
   lang = 'nl',
   ogLocale = 'nl_NL',
   alternates = [],
+  rechtsgebied,
 } = Astro.props
+
+// Een deelplaatje dat niet in public/ staat, geeft bij LinkedIn, WhatsApp en Teams een kaart
+// zonder beeld. Val dan terug op het standaardplaatje en meld het bij de bouw;
+// python3 scripts/generate-og.py vult de ontbrekende aan.
+const ogOntbreekt = !ogImage.startsWith('http') && !existsSync(join(process.cwd(), 'public', ogImage))
+if (ogOntbreekt) console.warn(`[og] ${ogImage} ontbreekt in public/, terugval op /og-default.png (${Astro.url.pathname})`)
+const ogBeeld = ogOntbreekt ? '/og-default.png' : ogImage
+
+// Eigenschappen die met elke paginaweergave en elke gebeurtenis naar Plausible gaan.
+// Daarmee is het verkeer te splitsen naar soort pagina, rechtsgebied en taal, en zijn
+// funnels per soort pagina te maken. Geen persoonsgegevens: alleen kenmerken van de pagina.
+const meetPad = Astro.url.pathname.replace(/\/?$/, '/')
+const engelseRechtsgebieden = ['/en/real-estate/', '/en/corporate-law/', '/en/litigation/', '/en/insolvency-restructuring/']
+const paginatype =
+  meetPad === '/' || meetPad === '/en/' ? 'home'
+  : /^\/clusters\/.+/.test(meetPad) || /^\/en\/knowledge\/.+/.test(meetPad) ? 'kennisartikel'
+  : /^\/notities\/.+/.test(meetPad) ? 'notitie'
+  : /^\/praktijkgebieden\/.+/.test(meetPad) || engelseRechtsgebieden.includes(meetPad) ? 'rechtsgebied'
+  : /^\/specialisme\/.+/.test(meetPad) ? 'specialisme'
+  : /^\/sectoren\/.+/.test(meetPad) ? 'sector'
+  : /-berekenen\/$/.test(meetPad) ? 'rekenhulp'
+  : meetPad === '/contact/' || meetPad === '/en/contact/' ? 'contact'
+  : meetPad === '/kosten/' || meetPad === '/en/fees/' ? 'kosten'
+  : ['/kumar/', '/werkwijze/', '/advocaat-zuidas/', '/en/about/'].includes(meetPad) ? 'kantoor'
+  : ['/kennisbank/', '/notities/', '/woordenlijst/', '/veelgestelde-vragen/', '/modelbrieven/', '/sectoren/', '/en/knowledge/'].includes(meetPad) ? 'overzicht'
+  : 'overig'
+const meetEigenschappen = { paginatype, taal: lang, ...(rechtsgebied ? { rechtsgebied } : {}) }
 
 const siteUrl = 'https://clavix.nl' // Wordt later netlify-env-aware
 // Merk-suffix alleen zolang de titel binnen 60 tekens blijft (SERP-afkapgrens)
@@ -69,7 +101,9 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={montserratLatinWoff2} as="font" type="font/woff2" crossorigin />
 
     <title>{fullTitle}</title>
@@ -90,7 +124,7 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    <meta property="og:image" content={ogBeeld.startsWith('http') ? ogBeeld : `${siteUrl}${ogBeeld}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={ogLocale} />
@@ -103,7 +137,7 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    <meta name="twitter:image" content={ogBeeld.startsWith('http') ? ogBeeld : `${siteUrl}${ogBeeld}`} />
 
 
     {/* Schema.org JSON-LD */}
@@ -172,9 +206,9 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
         pas na het parsen van de pagina. De bevestiging op de bedankpagina's (Contact
         verzonden, Nieuwsbrief, Modelbrief, Abonnement) draait eerder, zag nog geen
         window.plausible en meldde niets: die vier doelen stonden sinds juni op nul. */}
-    <script is:inline>
+    <script is:inline define:vars={{ meetEigenschappen }}>
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init({ endpoint: 'https://clavix.nl/stats/api/event' })
+      plausible.init({ endpoint: 'https://clavix.nl/stats/api/event', customProperties: meetEigenschappen })
     </script>
 
     <script is:inline>
@@ -182,8 +216,43 @@ const nlAlternate = alternates.find((a) => a.hreflang === 'nl')?.href || '/'
         var t = e.target.closest && e.target.closest('a[href^="tel:"]');
         if (t) { window.plausible && window.plausible("Telefoonklik"); return; }
         var m = e.target.closest && e.target.closest('a[href^="mailto:"]');
-        if (m) { window.plausible && window.plausible("Mailklik"); }
+        if (m) { window.plausible && window.plausible("Mailklik"); return; }
+        // Klik op een knop of link naar de contactpagina (of een link met data-vervolgstap),
+        // met de plek op de pagina erbij: menu, midden, slot, auteur, specialisme, voettekst of pagina.
+        var v = e.target.closest && e.target.closest('[data-vervolgstap], a[href="/contact/"], a[href="/en/contact/"]');
+        if (v) {
+          var plek = v.getAttribute('data-vervolgstap')
+            || (v.closest('header, nav') ? 'menu' : v.closest('footer') ? 'voettekst' : v.closest('#contact') ? 'slot' : v.closest('aside') ? 'midden' : 'pagina');
+          window.plausible && window.plausible("Vervolgstap", { props: { plek: plek } });
+        }
       });
+
+      // Een doel telt alleen als deze bezoeker het formulier net zelf heeft verzonden.
+      // De bedankpagina's zijn gewone adressen (?success=true, ?aangemeld=true, ?download=true).
+      // Een bot die zo'n adres ophaalt, verzond niets, maar telde tot nu toe als aanvraag.
+      (function () {
+        var start = Date.now(), aangeraakt = false;
+        ['keydown', 'pointerdown', 'mousedown', 'touchstart'].forEach(function (soort) {
+          document.addEventListener(soort, function () { aangeraakt = true; }, { capture: true, passive: true });
+        });
+        document.addEventListener('submit', function (e) {
+          var f = e.target, naam = f && f.getAttribute && f.getAttribute('name');
+          if (!naam) return;
+          try {
+            sessionStorage.setItem('clavix_verzonden', [naam, Date.now(), Math.round((Date.now() - start) / 1000), aangeraakt ? 1 : 0].join('|'));
+          } catch (x) {}
+        }, true);
+        // true als het formulier met deze naam in de laatste tien minuten in dit tabblad is verzonden,
+        // door iemand die de pagina heeft aangeraakt en er minstens twee seconden was.
+        window.clavixNetVerzonden = function (naam) {
+          try {
+            var v = (sessionStorage.getItem('clavix_verzonden') || '').split('|');
+            if (v[0] !== naam) return false;
+            sessionStorage.removeItem('clavix_verzonden');
+            return Date.now() - Number(v[1]) < 600000 && Number(v[2]) >= 2 && v[3] === '1';
+          } catch (x) { return false; }
+        };
+      })();
     </script>
   </head>
   <body class="bg-bg text-text font-body antialiased">
