@@ -2,6 +2,7 @@
  * JSON-LD schema markup generators voor SEO + AI-citation optimization.
  * Per pagina-type een aparte functie, geinjecteerd in de <head>.
  */
+import { categoryLabel } from './categorie'
 
 const SITE_URL = 'https://clavix.nl' // Pas aan naar staging voor staging-build
 const ORG_NAME = 'Clavix'
@@ -270,7 +271,7 @@ export function blogPostingSchema(post: any, attorneyName: string = 'mr. Mukesh 
     datePublished: post.publishedAt,
     dateModified: post.modifiedAt || post.publishedAt,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canon(`/notities/${post.slug?.current || post.slug}`) },
-    articleSection: post.category || 'Juridische analyses',
+    articleSection: post.category ? categoryLabel(post.category) : 'Juridische analyses',
     inLanguage: 'nl-NL',
     speakable: {
       '@type': 'SpeakableSpecification',

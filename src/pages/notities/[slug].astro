@@ -4,6 +4,7 @@ import CTABand from '@components/CTABand.astro'
 import { getBlogPost, getAllBlogSlugs, getAllBlogPosts } from '@lib/queries'
 import { renderPortableText } from '@lib/portable-text'
 import { blogPostingSchema, breadcrumbSchema } from '@lib/schema-markup'
+import { categoryLabel } from '@lib/categorie'
 
 export async function getStaticPaths() {
   const slugs = await getAllBlogSlugs().catch(() => [])
@@ -108,7 +109,7 @@ const seoDescription = post.seo?.metaDescription || post.excerpt
           <div class="grid md:grid-cols-3 gap-6">
             {post.relatedPosts.map((rp: any) => (
               <a href={`/notities/${rp.slug}/`} class="block p-4 bg-bg-elevated border border-border rounded-lg hover:border-brand-primary no-underline transition">
-                <div class="text-tiny font-semibold uppercase tracking-wider text-text-accent mb-2">{rp.category}</div>
+                <div class="text-tiny font-semibold uppercase tracking-wider text-text-accent mb-2">{categoryLabel(rp.category)}</div>
                 <h4 class="font-semibold text-text mb-2">{rp.title}</h4>
                 <p class="text-small text-text-secondary">{rp.excerpt}</p>
               </a>
