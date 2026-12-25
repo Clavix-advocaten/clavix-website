@@ -6,8 +6,8 @@ import { breadcrumbSchema } from '@lib/schema-markup'
 
 const faqs = [
   {
-    q: 'Hoe hoog is de wettelijke rente in 2026?',
-    a: '4% gewone wettelijke rente (artikel 6:119 BW) en 10,4% handelsrente (artikel 6:119a BW). Alle percentages sinds 2015 staan in de tabel hierboven.',
+    q: 'Hoe hoog is de wettelijke rente in 2027?',
+    a: 'Vanaf 1 januari 2027 is de gewone wettelijke rente 5% (artikel 6:119 BW) en de handelsrente 10,9% (artikel 6:119a BW). Tot en met 31 december 2026 gelden 4% en 10,4%. Alle percentages sinds 2015 staan in de tabel hierboven.',
   },
   {
     q: 'Wanneer geldt de handelsrente en wanneer de gewone wettelijke rente?',
@@ -22,8 +22,8 @@ const faqs = [
     a: 'Samengesteld per jaar: telkens na afloop van een vol jaar wordt de opgebouwde rente bij de hoofdsom opgeteld, waarna over dat hogere bedrag verder wordt gerekend. Dat volgt uit artikel 6:119 lid 2 BW en geldt ook voor de handelsrente. De rekentool op deze pagina past dit automatisch toe.',
   },
   {
-    q: 'Wat wordt de wettelijke rente in 2027?',
-    a: 'De gewone wettelijke rente blijft 4% zolang de regering het Besluit vaststelling wettelijke rente niet wijzigt; daar zit geen automatisme in. De handelsrente wordt per 1 januari 2027 opnieuw bepaald op de herfinancieringsrente van de Europese Centrale Bank plus acht procentpunten. Die rente staat sinds 16 september 2026 op 2,65%, wat op 10,65% zou uitkomen als er tot de jaarwisseling niets verandert.',
+    q: 'Waarom stijgt de wettelijke rente per 1 januari 2027?',
+    a: 'De gewone wettelijke rente gaat van 4% naar 5% door het besluit van 7 december 2026 (Staatsblad 2026, 447). Volgens de toelichting bij dat besluit wordt zij berekend als de basisherfinancieringsrente van de Europese Centrale Bank plus 2,25 procentpunt, afgerond op hele procenten. Op de peildatum van 31 oktober 2026 was die rente 2,65%. De handelsrente is de rente van de laatste basisherfinancieringstransactie van de ECB voor 1 januari, plus acht procentpunten (artikel 6:120 lid 2 BW). De ECB verhoogde die rente met ingang van 23 december 2026 naar 2,90%, en dat geeft 10,9%.',
   },
   {
     q: 'Mag ik een hogere contractuele rente vragen dan de wettelijke rente?',
@@ -34,13 +34,13 @@ const faqs = [
 // Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
 // Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
 const GEPLAATST = '2026-08-18T05:35:14+02:00'
-const GEWIJZIGD = '2026-12-12T04:23:05+01:00'
+const GEWIJZIGD = '2026-12-25T10:45:00+01:00'
 
 const schemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Wettelijke rente berekenen: rekentool met tarieven 2026',
+    headline: 'Wettelijke rente berekenen: rekentool met tarieven 2027',
     inLanguage: 'nl',
     mainEntityOfPage: 'https://clavix.nl/wettelijke-rente-berekenen/',
     // De pagina noemt Clavix als bron ("Deze tool citeren"), dus het kantoor is de auteur.
@@ -68,8 +68,8 @@ const schemas = [
 
 <BaseLayout
   ogImage="/og/page-wettelijke-rente-berekenen.png"
-  title="Wettelijke rente berekenen: rekentool met tarieven 2026"
-  description="Vul hoofdsom en datums in en zie direct de wettelijke rente (4%) of de handelsrente (10,4%), samengesteld per jaar. Rekent in uw browser."
+  title="Wettelijke rente berekenen: rekentool met tarieven 2027"
+  description="Vul hoofdsom en datums in en zie direct de wettelijke rente (5% in 2027) of de handelsrente (10,9%), samengesteld per jaar. Rekent in uw browser."
   schemaJsonLd={schemas}
 >
   {/* === HERO === */}
@@ -82,7 +82,7 @@ const schemas = [
         Wettelijke rente berekenen
       </h1>
       <p class="text-lead text-text-secondary mb-6 max-w-readable">
-        Bereken de rente over een onbetaalde vordering: de gewone wettelijke rente van artikel 6:119 BW (nu 4%), de handelsrente van artikel 6:119a BW (nu 10,4%) of een zelf afgesproken contractuele rente. De tool rekent samengesteld per jaar, met de officiële percentages per periode sinds 2015, direct in uw browser.
+        Bereken de rente over een onbetaalde vordering: de gewone wettelijke rente van artikel 6:119 BW (4% in 2026, 5% vanaf 1 januari 2027), de handelsrente van artikel 6:119a BW (10,4% sinds 1 juli 2026, 10,9% vanaf 1 januari 2027) of een zelf afgesproken contractuele rente. De tool rekent samengesteld per jaar, met de officiële percentages per periode sinds 2015, direct in uw browser.
       </p>
     </div>
   </section>
@@ -177,7 +177,8 @@ const schemas = [
               </tr>
             </thead>
             <tbody>
-              <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2026</td><td class="py-2 font-semibold">4%</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2027</td><td class="py-2 font-semibold">5%</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2026</td><td class="py-2">4%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2025</td><td class="py-2">6%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2024</td><td class="py-2">7%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 juli 2023</td><td class="py-2">6%</td></tr>
@@ -196,7 +197,8 @@ const schemas = [
               </tr>
             </thead>
             <tbody>
-              <tr class="border-b border-border"><td class="py-2 pr-6">1 juli 2026</td><td class="py-2 font-semibold">10,4%</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2027</td><td class="py-2 font-semibold">10,9%</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-6">1 juli 2026</td><td class="py-2">10,4%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 juli 2025</td><td class="py-2">10,15%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 januari 2025</td><td class="py-2">11,15%</td></tr>
               <tr class="border-b border-border"><td class="py-2 pr-6">1 juli 2024</td><td class="py-2">12,25%</td></tr>
@@ -216,13 +218,13 @@ const schemas = [
       <h2 class="text-h2 font-bold mb-4 text-text">Hoe het percentage tot stand komt</h2>
       <div class="max-w-readable space-y-4">
         <p class="text-body text-text">
-          De twee rentes worden op verschillende manieren vastgesteld, en dat verklaart waarom de handelsrente veel harder beweegt. De <strong class="text-text">handelsrente</strong> volgt de herfinancieringsrente van de Europese Centrale Bank, vermeerderd met acht procentpunten (artikel 6:120 lid 2 BW), en wordt per 1 januari en 1 juli bepaald op het niveau dat die dag geldt. Dat is na te rekenen: de ECB bracht de herfinancieringsrente op 17 juni 2026 naar 2,40%, en per 1 juli 2026 staat de handelsrente op 10,4%. Dezelfde optelling klopt voor elk tijdvak in de tabel hierboven.
+          De twee rentes worden op verschillende manieren vastgesteld, en dat verklaart waarom de handelsrente veel harder beweegt. De <strong class="text-text">handelsrente</strong> volgt de herfinancieringsrente van de Europese Centrale Bank, vermeerderd met acht procentpunten (artikel 6:120 lid 2 BW), en wordt per 1 januari en 1 juli bepaald op de rente van de laatste basisherfinancieringstransactie voor die dag. Dat is na te rekenen: de ECB bracht de herfinancieringsrente met ingang van 23 december 2026 naar 2,90%, en per 1 januari 2027 is de handelsrente 10,9%. Dezelfde optelling klopt voor elk tijdvak in de tabel hierboven.
         </p>
         <p class="text-body text-text">
-          De <strong class="text-text">gewone wettelijke rente</strong> kent die koppeling niet. De regering stelt haar vast bij besluit (artikel 6:120 lid 1 BW, uitgewerkt in het Besluit vaststelling wettelijke rente), dus zij verandert alleen wanneer dat besluit wordt gewijzigd en niet volgens een vast ritme. Sinds 1 januari 2026 is dat 4%.
+          De <strong class="text-text">gewone wettelijke rente</strong> stelt de regering vast bij algemene maatregel van bestuur (artikel 6:120 lid 1 BW, het Besluit van 15 december 2022 tot vaststelling wettelijke rente). Volgens de toelichting bij dat besluit wordt zij berekend als de basisherfinancieringsrente van de ECB plus 2,25 procentpunt, afgerond op hele procenten. De peildatum is eind oktober voor een wijziging per 1 januari en eind april voor een wijziging per 1 juli, en een wijziging is hooguit twee procentpunten per keer. Per 1 juli verandert het percentage in beginsel alleen als het meer dan een procentpunt afwijkt van de uitkomst van die berekening. Op 31 oktober 2026 was de rente van de ECB 2,65%. Dat geeft 4,9%, en daarmee 5% per 1 januari 2027 (Staatsblad 2026, 447). In 2026 was het 4%.
         </p>
         <p class="text-body text-text">
-          <strong class="text-text">Wat er per 1 januari 2027 kan gebeuren.</strong> De ECB bracht de herfinancieringsrente op 16 september 2026 naar 2,65%. Staat die op 1 januari 2027 nog op dat niveau, dan komt de handelsrente uit op 10,65%. Deze pagina en de rekentool werken wij bij zodra de vaststelling er is.
+          <strong class="text-text">Wat er per 1 januari 2027 verandert.</strong> De gewone wettelijke rente gaat van 4% naar 5% en de handelsrente van 10,4% naar 10,9%. Rente die op 1 januari 2027 al loopt, wordt vanaf die dag tegen het nieuwe percentage berekend (artikel 6:120 BW). De rekentool hierboven rekent per tijdvak met het percentage dat toen gold.
         </p>
       </div>
     </section>
@@ -288,7 +290,7 @@ const schemas = [
         </a>
         <a href="/proceskosten-berekenen/" class="block p-6 bg-bg-elevated border border-border rounded-lg no-underline hover:border-brand-primary transition">
           <h3 class="text-h4 font-bold text-text mb-1">Alle rekentools</h3>
-          <p class="text-small text-text-secondary">Griffierecht, kostenveroordeling en deurwaarderstarieven 2026.</p>
+          <p class="text-small text-text-secondary">Griffierecht 2027, kostenveroordeling en deurwaarderstarieven.</p>
         </a>
         <a href="/clusters/factuur-niet-betaald/" class="block p-6 bg-bg-elevated border border-border rounded-lg no-underline hover:border-brand-primary transition">
           <h3 class="text-h4 font-bold text-text mb-1">Factuur niet betaald?</h3>
@@ -303,7 +305,7 @@ const schemas = [
     {/* === BRONNEN === */}
     <section class="border-t border-border pt-10">
       <p class="text-small text-text-secondary max-w-readable">
-        <strong class="text-text">Bronnen en peildatum.</strong> Rentepercentages: rijksoverheid.nl, laatste vaststelling per 1 juli 2026. Herfinancieringsrente: ecb.europa.eu (2,40% vanaf 17 juni 2026, 2,65% vanaf 16 september 2026). Rekenmethode: samengesteld per verstreken jaar conform artikel 6:119 lid 2 en 6:119a lid 3 BW, met het werkelijke aantal dagen gedeeld door 365. Peildatum: 17 september 2026. De uitkomst is een feitelijke indicatie; aan de berekening kunnen geen rechten worden ontleend. Voor de rentevordering in een concrete zaak <a href="/contact/" class="text-brand-primary no-underline hover:underline">neemt u gerust contact op</a>.
+        <strong class="text-text">Bronnen en peildatum.</strong> Rentepercentages: rijksoverheid.nl en Staatsblad 2026, 447 (gewone wettelijke rente 5% per 1 januari 2027). Herfinancieringsrente: ecb.europa.eu (2,40% vanaf 17 juni 2026, 2,65% vanaf 16 september 2026, 2,90% vanaf 23 december 2026). Rekenmethode: samengesteld per verstreken jaar conform artikel 6:119 lid 2 en 6:119a lid 3 BW, met het werkelijke aantal dagen gedeeld door 365. Peildatum: 25 december 2026. De uitkomst is een feitelijke indicatie; aan de berekening kunnen geen rechten worden ontleend. Voor de rentevordering in een concrete zaak <a href="/contact/" class="text-brand-primary no-underline hover:underline">neemt u gerust contact op</a>.
       </p>
       <p class="text-small text-text-secondary max-w-readable mt-4">
         <strong class="text-text">Deze tool citeren?</strong> Dat mag vrij, met bronvermelding: "Rekentool wettelijke rente en handelsrente, Clavix, clavix.nl/wettelijke-rente-berekenen/", of link rechtstreeks naar deze pagina. Journalisten en redacties kunnen voor duiding terecht via <a href="mailto:info@clavix.nl" class="text-brand-primary no-underline hover:underline">info@clavix.nl</a>.
@@ -327,12 +329,13 @@ const schemas = [
     const RENTES: Record<string, [string, number][]> = {
       wettelijk: [
         ['2015-01-01', 2], ['2023-01-01', 4], ['2023-07-01', 6],
-        ['2024-01-01', 7], ['2025-01-01', 6], ['2026-01-01', 4],
+        ['2024-01-01', 7], ['2025-01-01', 6], ['2026-01-01', 4], ['2027-01-01', 5],
       ],
       handel: [
         ['2015-01-01', 8.05], ['2016-07-01', 8], ['2023-01-01', 10.5],
         ['2023-07-01', 12], ['2024-01-01', 12.5], ['2024-07-01', 12.25],
         ['2025-01-01', 11.15], ['2025-07-01', 10.15], ['2026-07-01', 10.4],
+        ['2027-01-01', 10.9],
       ],
     }
     const DAY = 86400000
