@@ -23,7 +23,8 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: 'Clavix',
-    alternateName: 'Clavix Advocaten',
+    // Reservenaam voor Google als het de voorkeursnaam niet durft te tonen: het domein, in kleine letters.
+    alternateName: 'clavix.nl',
     url: `${SITE_URL}/`,
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'nl-NL',
@@ -33,7 +34,9 @@ export function websiteSchema() {
 export function organizationSchema(lang: 'nl' | 'en' = 'nl') {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LegalService',
+    // LegalService is een soort Organization; de tweede naam staat erbij voor lezers die
+    // alleen naar het woord Organization zoeken (Ahrefs, AI-zoekers). Zelfde knoop, geen tweede kantoor.
+    '@type': ['LegalService', 'Organization'],
     '@id': `${SITE_URL}/#organization`,
     name: ORG_NAME,
     legalName: ORG_LEGAL,
@@ -81,6 +84,7 @@ export function organizationSchema(lang: 'nl' | 'en' = 'nl') {
       'https://www.linkedin.com/company/106861158/',
       'https://www.instagram.com/clavix_nl/',
       'https://www.facebook.com/clavixnl/',
+      'https://x.com/Clavix_law',
       GOOGLE_MAPS_URL,
     ],
   }

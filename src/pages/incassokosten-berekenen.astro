@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro'
 import CTABand from '@components/CTABand.astro'
+import VervolgstapRekenhulp from '@components/VervolgstapRekenhulp.astro'
 import { breadcrumbSchema } from '@lib/schema-markup'
 
 const faqs = [
@@ -30,7 +31,24 @@ const faqs = [
   },
 ]
 
+// Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
+// Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
+const GEPLAATST = '2026-08-18T05:35:14+02:00'
+const GEWIJZIGD = '2026-12-12T04:23:05+01:00'
+
 const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Buitengerechtelijke incassokosten berekenen: staffel 2026',
+    inLanguage: 'nl',
+    mainEntityOfPage: 'https://clavix.nl/incassokosten-berekenen/',
+    // De pagina noemt Clavix als bron ("Deze tool citeren"), dus het kantoor is de auteur.
+    author: { '@type': 'Organization', '@id': 'https://clavix.nl/#organization', name: 'Clavix', url: 'https://clavix.nl/' },
+    publisher: { '@id': 'https://clavix.nl/#organization' },
+    datePublished: GEPLAATST,
+    dateModified: GEWIJZIGD,
+  },
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Kosten', url: '/kosten/' },
@@ -90,6 +108,12 @@ const schemas = [
           <p id="ik-toelichting" class="text-small text-text-secondary">Vul de hoofdsom in.</p>
         </div>
       </div>
+      <VervolgstapRekenhulp
+        kop="Betaalt uw debiteur niet?"
+        tekst="Leg uw vordering voor. U hoort of een sommatie, beslag of een procedure in uw geval het meest oplevert, en wat dat kost."
+        tweedeTekst="Of eerst zelf aanmanen: voorbeeldbrieven"
+        tweedeHref="/modelbrieven/"
+      />
     </section>
 
     {/* === STAFFEL === */}
@@ -210,6 +234,9 @@ const schemas = [
           <p class="text-small text-text-secondary">Griffierecht, kostenveroordeling en deurwaarderstarieven 2026.</p>
         </a>
       </div>
+          <p class="text-small text-text-secondary mt-6 max-w-readable">
+        Vaker een vraag over facturen, contracten of een huurder die niet betaalt? Met het <a href="/juridisch-abonnement/" data-vervolgstap="abonnement" class="text-text-accent font-semibold no-underline hover:underline">juridisch abonnement</a> belt u uw advocaat voordat het een geschil wordt.
+      </p>
     </section>
 
     {/* === BRONNEN === */}
@@ -229,7 +256,12 @@ const schemas = [
     const eur = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' })
     const $ = (id: string) => document.getElementById(id) as any
     const gemeld: Record<string, boolean> = {}
-    const meld = (tool: string) => { if (!gemeld[tool]) { gemeld[tool] = true; (window as any).plausible && (window as any).plausible('Rekentool', { props: { tool } }) } }
+    // Na een geldige berekening: de vervolgstap tonen onder de rekenhulp die is gebruikt, en het gebruik één keer melden.
+    const meld = (tool: string) => {
+      const blok = $('vervolgstap'), sectie = document.getElementById(tool) || document.getElementById('rekentool')
+      if (blok && sectie) { if (blok.parentElement !== sectie) sectie.appendChild(blok); blok.hidden = false }
+      if (!gemeld[tool]) { gemeld[tool] = true; (window as any).plausible && (window as any).plausible('Rekentool', { props: { tool } }) }
+    }
 
     function rekenIncasso() {
       const h = parseFloat($('ik-hoofdsom').value)

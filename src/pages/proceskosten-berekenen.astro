@@ -1,9 +1,27 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro'
 import CTABand from '@components/CTABand.astro'
+import VervolgstapRekenhulp from '@components/VervolgstapRekenhulp.astro'
 import { breadcrumbSchema } from '@lib/schema-markup'
 
+// Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
+// Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
+const GEPLAATST = '2026-08-16T13:08:33+02:00'
+const GEWIJZIGD = '2026-12-12T04:22:36+01:00'
+
 const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Proceskosten berekenen: griffierecht, rente en incassokosten',
+    inLanguage: 'nl',
+    mainEntityOfPage: 'https://clavix.nl/proceskosten-berekenen/',
+    // De pagina noemt Clavix als bron ("Deze tool citeren"), dus het kantoor is de auteur.
+    author: { '@type': 'Organization', '@id': 'https://clavix.nl/#organization', name: 'Clavix', url: 'https://clavix.nl/' },
+    publisher: { '@id': 'https://clavix.nl/#organization' },
+    datePublished: GEPLAATST,
+    dateModified: GEWIJZIGD,
+  },
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Kosten', url: '/kosten/' },
@@ -86,6 +104,13 @@ const tools = [
           <p id="gr-toelichting" class="text-small text-text-secondary">Vul de waarde van de vordering in of vink "onbepaalde waarde" aan.</p>
         </div>
       </div>
+      <VervolgstapRekenhulp
+        kop="Overweegt u een procedure of een incassotraject?"
+        tekst="Leg uw zaak voor. U hoort wat het traject naar verwachting kost, wat u van de wederpartij kunt terugvorderen en of een andere route sneller is."
+        knop="Leg uw zaak voor"
+        tweedeTekst="Wat een advocaat kost"
+        tweedeHref="/kosten/"
+      />
     </section>
 
     {/* === 2. INCASSOKOSTEN === */}
@@ -261,7 +286,12 @@ const tools = [
     const eur0 = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
     const $ = (id: string) => document.getElementById(id) as any
     const gemeld: Record<string, boolean> = {}
-    const meld = (tool: string) => { if (!gemeld[tool]) { gemeld[tool] = true; (window as any).plausible && (window as any).plausible('Rekentool', { props: { tool } }) } }
+    // Na een geldige berekening: de vervolgstap tonen onder de rekenhulp die is gebruikt, en het gebruik één keer melden.
+    const meld = (tool: string) => {
+      const blok = $('vervolgstap'), sectie = document.getElementById(tool) || document.getElementById('rekentool')
+      if (blok && sectie) { if (blok.parentElement !== sectie) sectie.appendChild(blok); blok.hidden = false }
+      if (!gemeld[tool]) { gemeld[tool] = true; (window as any).plausible && (window as any).plausible('Rekentool', { props: { tool } }) }
+    }
 
     // ---- 1. Griffierecht (tarieven 2026, rechtspraak.nl) ----
     const GRIFFIE = {

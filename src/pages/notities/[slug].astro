@@ -26,9 +26,12 @@ const schemas = [
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })
 
-// Andere notities voor onderlinge doorverwijzing (elke notitie krijgt zo meerdere inkomende links)
+// Andere notities voor onderlinge doorverwijzing: de drie die in de lijst (nieuwste eerst) na
+// deze notitie komen, en aan het eind weer vooraan. Zo krijgt elke notitie drie inkomende links;
+// met steeds de drie nieuwste kregen de oudste notities er geen.
 const alleNotities = await getAllBlogPosts().catch(() => [])
-const andereNotities = alleNotities.filter((p: any) => p.slug !== slug).slice(0, 3)
+const hier = alleNotities.findIndex((p: any) => p.slug === slug)
+const andereNotities = Array.from({ length: Math.min(3, alleNotities.length - 1) }, (_, i) => alleNotities[(hier + 1 + i) % alleNotities.length])
 
 const seoTitle = post.seo?.metaTitle || post.title
 const seoDescription = post.seo?.metaDescription || post.excerpt
