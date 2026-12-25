@@ -4,7 +4,24 @@ import CTABand from '@components/CTABand.astro'
 import VervolgstapRekenhulp from '@components/VervolgstapRekenhulp.astro'
 import { breadcrumbSchema } from '@lib/schema-markup'
 
+// Eerste plaatsing en laatste wijziging van de zichtbare tekst (uit de git-geschiedenis).
+// Bij een inhoudelijke wijziging GEWIJZIGD bijwerken.
+const GEPLAATST = '2026-08-16T13:08:33+02:00'
+const GEWIJZIGD = '2026-12-12T04:22:36+01:00'
+
 const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Proceskosten berekenen: griffierecht, rente en incassokosten',
+    inLanguage: 'nl',
+    mainEntityOfPage: 'https://clavix.nl/proceskosten-berekenen/',
+    // De pagina noemt Clavix als bron ("Deze tool citeren"), dus het kantoor is de auteur.
+    author: { '@type': 'Organization', '@id': 'https://clavix.nl/#organization', name: 'Clavix', url: 'https://clavix.nl/' },
+    publisher: { '@id': 'https://clavix.nl/#organization' },
+    datePublished: GEPLAATST,
+    dateModified: GEWIJZIGD,
+  },
   breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Kosten', url: '/kosten/' },
