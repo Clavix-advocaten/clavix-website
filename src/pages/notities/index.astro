@@ -1,22 +1,12 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro'
 import { getAllBlogPosts } from '@lib/queries'
+import { categoryLabel } from '@lib/categorie'
 
 const posts = await getAllBlogPosts().catch(() => [])
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })
 
-const categoryLabel = (cat: string) => {
-  const labels: Record<string, string> = {
-    'ondernemingsrecht': 'Ondernemingsrecht',
-    'vastgoedrecht': 'Vastgoedrecht',
-    'vastgoed-ondernemers': 'Vastgoed × Ondernemers',
-    'insolventie': 'Insolventie',
-    'procesrecht': 'Procesrecht',
-    'algemeen': 'Algemeen',
-  }
-  return labels[cat] || cat
-}
 ---
 
 <BaseLayout

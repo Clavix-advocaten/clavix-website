@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro'
 import CTABand from '@components/CTABand.astro'
 import { getAttorney, getHomepageBlogPosts } from '@lib/queries'
+import { categoryLabel } from '@lib/categorie'
 import { personSchema, serviceSchema } from '@lib/schema-markup'
 
 const attorney = await getAttorney().catch(() => null)
@@ -308,7 +309,7 @@ const pillars = [
             class="group block p-6 bg-bg-elevated border border-border rounded-lg hover:border-brand-primary hover:shadow-md transition no-underline"
           >
             <div class="text-tiny font-semibold uppercase tracking-wider text-text-accent mb-3">
-              {post.category}
+              {categoryLabel(post.category)}
             </div>
             <h3 class="text-h4 font-semibold text-text mb-3 group-hover:text-text-accent">
               {post.title}
